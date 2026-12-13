@@ -90,7 +90,7 @@ const EditProfileRecruiter = () => {
                     color: "white",
                   }}
                 >
-                  Simpan
+                  Save
                 </button>
                 <button
                   className="w-100 mt-3"
@@ -101,7 +101,7 @@ const EditProfileRecruiter = () => {
                     color: "#5e50a1",
                   }}
                 >
-                  Batal
+                  Cancel
                 </button>
               </section>
               <section className="col-lg-8 pt-3 pt-lg-0">

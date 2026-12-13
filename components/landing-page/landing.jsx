@@ -13,21 +13,21 @@ const Landing = () => {
       name: "Harry Styles",
       role: "Web Developer",
       description:
-        "Peworld membantu saya menemukan proyek yang sesuai dengan keahlian saya. Platform ini sangat user-friendly dan memberikan banyak kesempatan kerja!",
+        "Peworld helped me find projects that match my skills. The platform is easy to use and offers plenty of work opportunities!",
     },
     {
       img: "/assets/landing-page/profile2.png",
       name: "Niall Horan",
       role: "Web Developer",
       description:
-        "Saya sangat puas dengan layanan Peworld. Proses pencarian pekerjaan menjadi lebih mudah, dan saya bisa terhubung langsung dengan perusahaan terbaik.",
+        "I’m very happy with Peworld. Finding work is easier, and I can connect directly with great companies.",
     },
     {
       img: "/assets/landing-page/profile3.png",
       name: "Louis Tomlinson",
       role: "Web Developer",
       description:
-        "Dengan Peworld, saya mendapatkan pekerjaan impian saya dalam waktu singkat. Rekomendasi pekerjaannya sangat akurat dan sesuai dengan keahlian saya!",
+        "Peworld helped me find my dream job quickly. Its job recommendations match my skills and interests!",
     },
   ];
 
@@ -85,7 +85,7 @@ const Landing = () => {
         <section className="row my-4">
           <div className="col-md-6 d-flex align-items-center">
             <div>
-              <p className="h2 font-weight-bold">Skill Talent</p>
+              <p className="h2 font-weight-bold">Skills Our Talents Bring</p>
               <p className="text-muted">
                 Various technology skills mastered by the best talents in their
                 fields.
@@ -117,7 +117,7 @@ const Landing = () => {
       <section className="py-5 bg-light">
         <div className="container">
           <p className="h2 font-weight-bold text-center mb-4">
-            Their Opinions About Peworld
+            What People Say About Peworld
           </p>
           <section className="row">
             {testimoni.map((data, i) => (

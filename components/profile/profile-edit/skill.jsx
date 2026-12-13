@@ -34,7 +34,7 @@ const Skill = ({ onData, onRefetch }) => {
             <input
               type="text"
               className="form-control"
-              placeholder="Tambahkan skill"
+              placeholder="Add a skill"
               {...register("skills", { required: true })}
             />
             {errors.skills && (

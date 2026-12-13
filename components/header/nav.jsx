@@ -37,14 +37,14 @@ const Nav = () => {
               className="btn border-primary mr-2 px-3"
               onClick={() => router.push("/auth/sign-in?as=worker")}
             >
-              Masuk Untuk Pekerja
+              Sign in as a worker
             </button>
             <button
               className="btn text-white px-3"
               style={{ backgroundColor: "#5e50a1" }}
               onClick={() => router.push("/auth/sign-in?as=recruiter")}
             >
-              Masuk Untuk Perekrut
+              Sign in as a recruiter
             </button>
           </section>
         ) : (

@@ -69,20 +69,19 @@ export default function SignInForm({ isWorker }) {
           />
           <div className="d-flex align-items-center h-100 position-absolute m-5">
             <p className="h1 font-weight-bold text-white">
-              Temukan developer berbakat &amp; terbaik di berbagai bidang
-              keahlian
+              Find talented developers and top professionals across a range of
+              fields
             </p>
           </div>
         </section>
 
         <section className="col-md-6 d-flex flex-column justify-content-center m-0 p-3 p-sm-5">
           <div className="py-4">
-            <p className="h3 font-weight-bold">Halo, Pewpeople</p>
+            <p className="h3 font-weight-bold">Hello, Pewpeople</p>
             <p className="h6 text-black-50">
-              Silakan masuk untuk mengakses akun Anda dan menikmati layanan
-              terbaik dari kami. Pastikan informasi yang Anda masukkan benar
-              untuk pengalaman yang lebih lancar. Jika Anda lupa kata sandi,
-              klik “Lupa Kata Sandi” untuk memulihkan akses.
+              Sign in to access your account. Make sure your details are
+              correct. If you forgot your password, click “Forgot password?”
+              to recover access.
             </p>
           </div>
           <form onSubmit={handleSubmit(onSubmit)} className="text-black-50">
@@ -92,24 +91,24 @@ export default function SignInForm({ isWorker }) {
                 type="email"
                 className="form-control"
                 id="inputEmail"
-                placeholder="Masukkan alamat email"
+                placeholder="Enter your email address"
                 {...register("email", { required: true })}
               />
               {errors.email && (
-                <small className="text-danger">Alamat email harus diisi</small>
+                <small className="text-danger">Email is required</small>
               )}
             </div>
             <div className="form-group">
-              <label htmlFor="inputPassword">Kata sandi</label>
+              <label htmlFor="inputPassword">Password</label>
               <input
                 type="password"
                 className="form-control"
                 id="inputPassword"
-                placeholder="Masukkan kata sandi"
+                placeholder="Enter your password"
                 {...register("password", { required: true })}
               />
               {errors.password && (
-                <small className="text-danger">Kata sandi harus diisi</small>
+                <small className="text-danger">Password is required</small>
               )}
             </div>
             <div className="d-flex justify-content-end">
@@ -117,7 +116,7 @@ export default function SignInForm({ isWorker }) {
                 href={`/auth/sign-in?as=${role}`}
                 className="text-dark"
               >
-                Lupa kata sandi?
+                Forgot password?
               </Link>
             </div>
             {errors.root?.server && (
@@ -130,17 +129,17 @@ export default function SignInForm({ isWorker }) {
               type="submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Memproses..." : "Masuk"}
+              {isSubmitting ? "Signing in..." : "Sign in"}
             </button>
           </form>
           <p className="text-center my-3">
-            Anda belum punya akun?{" "}
+            Don’t have an account?{" "}
             <span>
               <Link
                 href={`/auth/sign-up?as=${role}`}
                 className="text-warning"
               >
-                Daftar disini
+                Sign up
               </Link>
             </span>
           </p>

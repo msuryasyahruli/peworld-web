@@ -153,7 +153,7 @@ const ExperienceForm = ({
           className={submitClassName}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Menyimpan..." : submitLabel}
+          {isSubmitting ? "Saving..." : submitLabel}
         </button>
       </div>
     </form>

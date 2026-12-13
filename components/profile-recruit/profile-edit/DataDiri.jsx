@@ -59,7 +59,7 @@ const DataDiri = () => {
   return (
     <div>
       <div style={{ borderRadius: 8, background: "white", padding: 20 }}>
-        <p style={{ fontWeight: 600, fontSize: 22 }}>Data diri</p>
+        <p style={{ fontWeight: 600, fontSize: 22 }}>Company details</p>
         <hr />
         <form onSubmit={handleSubmit}>
           <div>
@@ -70,11 +70,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Nama Perusahaan
+              Company name
             </p>
             <input
               type="text"
-              placeholder="Masukan nama perusahan"
+              placeholder="Enter your company name"
               style={{
                 width: "100%",
                 height: 50,
@@ -94,11 +94,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Bidang
+              Industry
             </p>
             <input
               type="text"
-              placeholder="Masukan bidang perusahaan ex : Financial"
+              placeholder="Enter your company’s industry, e.g. finance"
               style={{
                 width: "100%",
                 height: 50,
@@ -118,11 +118,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Provinsi
+              State or province
             </p>
             <input
               type="text"
-              placeholder="Masukan provinsi"
+              placeholder="Enter your state or province"
               style={{
                 width: "100%",
                 height: 50,
@@ -142,11 +142,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Kota
+              City
             </p>
             <input
               type="text"
-              placeholder="Masukan kota"
+              placeholder="Enter your city"
               style={{
                 width: "100%",
                 height: 50,
@@ -166,11 +166,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Deskripsi singkat
+              Short description
             </p>
             <textarea
               type="text"
-              placeholder="Tuliskan deskripsi singkat"
+              placeholder="Write a short description"
               style={{
                 width: "100%",
                 height: 100,
@@ -190,11 +190,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Email 
+              Recruiter email
             </p>
             <input
               type="email"
-              placeholder="Masukan email"
+              placeholder="Enter your email"
               style={{
                 width: "100%",
                 height: 50,
@@ -214,11 +214,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Email Perusahaan 
+              Company email
             </p>
             <input
               type="email"
-              placeholder="Masukan email Perusahaan"
+              placeholder="Enter your company email"
               style={{
                 width: "100%",
                 height: 50,
@@ -237,11 +237,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Nomor Telepon 
+              Phone number
             </p>
             <input
               type="text"
-              placeholder="Masukan nomor telepon"
+              placeholder="Enter your phone number"
               style={{
                 width: "100%",
                 height: 50,
@@ -260,11 +260,11 @@ const DataDiri = () => {
                 margin: "30px 0 0 0",
               }}
             >
-              Linkedin 
+              LinkedIn
             </p>
             <input
               type="text"
-              placeholder="Masukan nama Linkedin"
+              placeholder="Enter your LinkedIn name"
               style={{
                 width: "100%",
                 height: 50,
@@ -287,7 +287,7 @@ const DataDiri = () => {
               border: "1px solid #fbb017",
             }}
           >
-            Simpan
+            Save
           </button>
         </form>
       </div>

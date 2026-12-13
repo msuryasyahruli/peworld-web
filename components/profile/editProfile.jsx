@@ -157,7 +157,7 @@ const EditProfile = () => {
                           className="btn btn-outline-danger rounded-pill w-100"
                           data-dismiss="modal"
                         >
-                          Batal
+                          Cancel
                         </button>
                       </div>
                       <div className="col">
@@ -165,7 +165,7 @@ const EditProfile = () => {
                           type="button"
                           className="btn btn-primary rounded-pill w-100"
                         >
-                          Simpan
+                          Save
                         </button>
                       </div>
                     </div>
@@ -186,10 +186,10 @@ const EditProfile = () => {
               </div>
             </div>
             {/* <button className="btn btn-primary mt-3 w-100 shadow">
-              Simpan
+              Save
             </button>
             <button className="btn btn-outline-primary mt-3 w-100 shadow">
-              Batal
+              Cancel
             </button> */}
           </section>
 

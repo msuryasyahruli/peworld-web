@@ -69,34 +69,32 @@ export default function SignUpForm({ isRecruiter }) {
           />
           <div className="d-flex align-items-center h-100 position-absolute m-5">
             <p className="h1 font-weight-bold text-white">
-              Temukan developer berbakat &amp; terbaik di berbagai bidang
-              keahlian
+              Find talented developers and top professionals across a range of
+              fields
             </p>
           </div>
         </section>
 
         <section className="col-md-6 d-flex flex-column justify-content-center m-0 p-3 p-sm-5">
           <div className="py-4">
-            <p className="h3 font-weight-bold">Halo, Pewpeople</p>
+            <p className="h3 font-weight-bold">Hello, Pewpeople</p>
             <p className="h6 text-black-50">
-              Bergabunglah bersama kami dan nikmati berbagai fitur eksklusif
-              yang telah kami sediakan. Lengkapi formulir pendaftaran dengan
-              informasi yang benar untuk memastikan pengalaman terbaik dalam
-              menggunakan layanan kami.
+              Join Peworld to connect with opportunities. Enter your details to
+              create your account.
             </p>
           </div>
           <form onSubmit={handleSubmit(onSubmit)} className="text-black-50">
             <div className="form-group">
-              <label htmlFor="inputName">Nama</label>
+              <label htmlFor="inputName">Full name</label>
               <input
                 type="text"
                 className="form-control"
                 id="inputName"
-                placeholder="Masukkan nama panjang"
+                placeholder="Enter your full name"
                 {...register("username", { required: true })}
               />
               {errors.username && (
-                <small className="text-danger">Nama harus diisi</small>
+                <small className="text-danger">Name is required</small>
               )}
             </div>
             <div className="form-group">
@@ -105,87 +103,87 @@ export default function SignUpForm({ isRecruiter }) {
                 type="email"
                 className="form-control"
                 id="inputEmail"
-                placeholder="Masukkan alamat email"
+                placeholder="Enter your email address"
                 {...register("email", { required: true })}
               />
               {errors.email && (
-                <small className="text-danger">Alamat email harus diisi</small>
+                <small className="text-danger">Email is required</small>
               )}
             </div>
             {isRecruiter && (
               <>
                 <div className="form-group">
-                  <label htmlFor="inputCompanyName">Perusahaan</label>
+                  <label htmlFor="inputCompanyName">Company</label>
                   <input
                     type="text"
                     className="form-control"
                     id="inputCompanyName"
-                    placeholder="Masukkan nama perusahaan"
+                    placeholder="Enter your company name"
                     {...register("company_name", { required: true })}
                   />
                   {errors.company_name && (
                     <small className="text-danger">
-                      Nama perusahaan harus diisi
+                      Company name is required
                     </small>
                   )}
                 </div>
                 <div className="form-group">
-                  <label htmlFor="inputPosition">Jabatan</label>
+                  <label htmlFor="inputPosition">Job title</label>
                   <input
                     type="text"
                     className="form-control"
                     id="inputPosition"
-                    placeholder="Posisi di perusahaan anda"
+                    placeholder="Your position at the company"
                     {...register("position", { required: true })}
                   />
                   {errors.position && (
-                    <small className="text-danger">Jabatan harus diisi</small>
+                    <small className="text-danger">Job title is required</small>
                   )}
                 </div>
               </>
             )}
             <div className="form-group">
-              <label htmlFor="inputPhoneNumber">No. handphone</label>
+              <label htmlFor="inputPhoneNumber">Phone number</label>
               <input
                 type="number"
                 className="form-control"
                 id="inputPhoneNumber"
-                placeholder="Masukkan nomor handphone"
+                placeholder="Enter your phone number"
                 {...register("phone_number")}
               />
               {errors.phone_number && (
                 <small className="text-danger">
-                  Nomor handphone harus diisi
+                  Phone number is required
                 </small>
               )}
             </div>
             <div className="form-group">
-              <label htmlFor="inputPassword">Kata sandi</label>
+              <label htmlFor="inputPassword">Password</label>
               <input
                 type="password"
                 className="form-control"
                 id="inputPassword"
-                placeholder="Masukkan kata sandi"
+                placeholder="Enter your password"
                 {...register("password", { required: true })}
               />
               {errors.password && (
-                <small className="text-danger">Kata sandi harus diisi</small>
+                <small className="text-danger">Password is required</small>
               )}
             </div>
             <div className="form-group">
               <label htmlFor="inputConfirmPassword">
-                Konfirmasi kata sandi
+                Confirm password
               </label>
               <input
                 type="password"
                 className="form-control"
                 id="inputConfirmPassword"
-                placeholder="Masukkan konfirmasi kata sandi"
+                placeholder="Confirm your password"
                 {...register("confirm_password", { required: true })}
               />
               {errors.confirm_password && (
                 <small className="text-danger">
-                  Konfirmasi kata sandi harus diisi
+                  Password confirmation is required
                 </small>
               )}
             </div>
@@ -199,17 +197,17 @@ export default function SignUpForm({ isRecruiter }) {
               type="submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Memproses..." : "Daftar"}
+              {isSubmitting ? "Creating account..." : "Sign up"}
             </button>
           </form>
           <p className="text-center my-3">
-            Anda sudah punya akun?{" "}
+            Already have an account?{" "}
             <span>
               <Link
                 href={`/auth/sign-in?as=${role}`}
                 className="text-warning"
               >
-                Masuk disini
+                Sign in
               </Link>
             </span>
           </p>

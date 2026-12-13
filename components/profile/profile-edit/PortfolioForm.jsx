@@ -10,7 +10,7 @@ const emptyPortfolio = {
 
 const urlPattern = {
   value: /^https?:\/\/.+/i,
-  message: "Masukkan URL yang valid, diawali http:// atau https://",
+  message: "Enter a valid URL starting with http:// or https://",
 };
 
 const PortfolioForm = ({
@@ -178,7 +178,7 @@ const PortfolioForm = ({
             onClick={onCancel}
             disabled={isSubmitting}
           >
-            Batal
+            Cancel
           </button>
         )}
         <button
@@ -186,7 +186,7 @@ const PortfolioForm = ({
           className={submitClassName}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Menyimpan..." : submitLabel}
+          {isSubmitting ? "Saving..." : submitLabel}
         </button>
       </div>
     </form>
