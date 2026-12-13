@@ -1,7 +1,7 @@
 <br />
 <p align="center">
   <div align="center">
-    <img height="150" src="https://cdn.discordapp.com/attachments/1118733891738554480/1147830303457550416/Screenshot_120-removebg-preview.png" alt="blanja" border="0"/>
+    <img height="50" src="./public/assets/nav/logo.png" alt="Peworld" />
   </div>
   <h3 align="center">Peworld</h3>
   <p align="center">
@@ -9,7 +9,7 @@
     <br />
     <a href="https://peworld-hirejob-web.vercel.app/">View Demo</a>
     ·
-    <a href="https://backend-peworld.vercel.app/">Api Demo</a>
+    <a href="https://backend-peworld-api-v2.vercel.app/">API Demo</a>
   </p>
 </p>
 
@@ -19,7 +19,7 @@
 
 - [Table of Contents](#table-of-contents)
 - [About The Project](#about-the-project)
-  - [Built With](#built-with)
+- [Data Rendering Strategy](#data-rendering-strategy)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
@@ -27,7 +27,6 @@
 - [Screenshots](#screenshots)
 - [Contributing](#contributing)
 - [Related Project](#related-project)
-- [Contact](#contact)
 
 <!-- ABOUT THE PROJECT -->
 
@@ -51,42 +50,38 @@ Authenticated edit-profile data remains client-fetched because authentication to
 
 ### Prerequisites
 
-This is an example of how to list things you need to use the software and how to install them.
-
-- [Node.Js](https://nodejs.org/en/download/)
-- [Bootstrap Css](https://getbootstrap.com/)
-- [NextJS](https://nextjs.org/)
+- [Node.js and npm](https://nodejs.org/en/download/)
+- The Peworld API (use the deployed API below or run the backend locally)
 
 ### Installation
 
-- Clone This Front End Repo
+Clone the frontend repository and install dependencies:
 
 ```
 git clone https://github.com/msuryasyahruli/peworld-web
-```
-
-- Go To Folder Repo
-
-```
 cd peworld-web
-```
-
-- Install Module
-
-```
 npm install
 ```
 
-- <a href="#setup-env">Setup .env</a>
-- Type ` npm run start` To Start Website
-- Type ` npm run production` To Start Production
+Create `.env.local` in the project root and configure `NEXT_PUBLIC_API` as described below. Start the development server with:
+
+```bash
+npm run dev
+```
+
+For production, build the app and then start the production server:
+
+```bash
+npm run build
+npm start
+```
 
 ### Setup .env
 
-Create .env file in your root project folder.
+Create `.env.local` in the project root. The deployed backend API can be used as the value; omit a trailing slash.
 
 ```
-NEXT_PUBLIC_API = [BACKEND_URL]
+NEXT_PUBLIC_API=https://backend-peworld-api-v2.vercel.app
 ```
 
 <!-- ROADMAP -->
@@ -95,61 +90,45 @@ NEXT_PUBLIC_API = [BACKEND_URL]
 
 <table>
  <tr>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/register-worker.png"  border="0" border="0" alt="1" /></td>
-    <td> <img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/register-recruiter.png" \ border="0"  border="0"  border="0"  alt="2" /></td>
+    <td><img width="350px" src="./public/scrnsht/register-worker.png" alt="Register as worker" /></td>
+    <td><img width="350px" src="./public/scrnsht/register-recruiter.png" alt="Register as recruiter" /></td>
   </tr>
    <tr>
     <td>Register as worker</td>
     <td>Register as recruiter</td>
   </tr>
   <tr>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/login-worker.png"  border="0" border="0" alt="1" /></td>
-    <td> <img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/login-recruiter.png" \ border="0"  border="0"  border="0"  alt="2" /></td>
+    <td><img width="350px" src="./public/scrnsht/login-worker.png" alt="Login as worker" /></td>
+    <td><img width="350px" src="./public/scrnsht/login-recruiter.png" alt="Login as recruiter" /></td>
   </tr>
    <tr>
     <td>Login as worker</td>
     <td>Login as recruiter</td>
   </tr>
    <tr>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/landingPage-.png"  border="0" border="0" alt="1" /></td>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/home-.png" \ border="0"  border="0"  border="0"  alt="2" /></td>
+    <td><img width="350px" src="./public/scrnsht/landingPage-.png" alt="Landing page" /></td>
+    <td><img width="350px" src="./public/scrnsht/home-.png" alt="Home page" /></td>
   </tr>
    <tr>
     <td>Landing Page</td>
     <td>Home Page</td>
   </tr>
    <tr>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/profile-worker.png"  border="0" border="0" alt="1" /></td>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/profile-recruiter.png" \ border="0"  border="0"  border="0"  alt="2" /></td>
+    <td><img width="350px" src="./public/scrnsht/profile-worker.png" alt="Worker profile" /></td>
+    <td><img width="350px" src="./public/scrnsht/profile-recruiter.png" alt="Recruiter profile" /></td>
   </tr>
    <tr>
     <td>Profile as worker</td>
     <td>Profile as recruiter</td>
   </tr>
    <tr>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/profile-edit-worker.png"  border="0" border="0" alt="1" /></td>
-    <td><img width="350px" src="https://github.com/msuryasyahruli/peworld-web/blob/master/scrnsht/profile-edit-recruiter.png" \ border="0"  border="0"  border="0"  alt="2" /></td>
+    <td><img width="350px" src="./public/scrnsht/profile-edit-worker.png" alt="Edit worker profile" /></td>
+    <td><img width="350px" src="./public/scrnsht/profile-edit-recruiter.png" alt="Edit recruiter profile" /></td>
   </tr>
    <tr>
     <td>Edit profile worker</td>
     <td>Edit profile recuiter</td>
   </tr>
-<!--    <tr>
-    <td><img width="350px" src=""  border="0" border="0" alt="1" /></td>
-    <td><img width="350px" src="" \ border="0"  border="0"  border="0"  alt="2" /></td>
-  </tr>
-   <tr>
-    <td></td>
-    <td></td>
-  </tr>
-   <tr>
-    <td><img width="350px" src=""  border="0" border="0" alt="1" /></td>
-    <td><img width="350px" src="" \ border="0"  border="0"  border="0"  alt="2" /></td>
-  </tr>
-   <tr>
-    <td></td>
-    <td></td>
-  </tr> -->
 </table>
 <!-- CONTRIBUTING -->
 
@@ -165,7 +144,7 @@ Contributions are what make the open source community such an amazing place to b
 
 ## Related Project
 
-:rocket: [`Backend Peworld`](https://github.com/msuryasyahruli/backend-peworld-web)
+:rocket: [`Backend Peworld API v2`](https://github.com/msuryasyahruli/backend-peworld-api-v2)
 
 :rocket: [`Frontend Peworld`](https://github.com/msuryasyahruli/peworld-web)
 
