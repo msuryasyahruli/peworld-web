@@ -1,0 +1,84 @@
+peworld/
+├── app/
+│   ├── layout.jsx
+│   ├── page.jsx
+│   ├── auth/
+│   │   ├── sign-in/
+│   │   │   └── page.jsx
+│   │   └── sign-up/
+│   │       └── page.jsx
+│   ├── home/
+│   │   ├── loading.jsx
+│   │   └── page.jsx
+│   └── profile/
+│       ├── [id]/
+│       │   ├── loading.jsx
+│       │   └── page.jsx
+│       └── edit/
+│           └── [id]/
+│               ├── loading.jsx
+│               └── page.jsx
+│   └── api/
+│       └── hello/
+│           └── route.js
+├── components/
+│   ├── alert/
+│   │   └── modal.jsx
+│   ├── auth/
+│   │   ├── SignInForm.jsx
+│   │   └── SignUpForm.jsx
+│   ├── footer/
+│   │   └── footer.jsx
+│   ├── header/
+│   │   ├── AppNav.jsx
+│   │   └── nav.jsx
+│   ├── home/
+│   │   └── home.jsx
+│   ├── landing-page/
+│   │   └── landing.jsx
+│   ├── pagination/
+│   │   └── pagination.jsx
+│   ├── profile/
+│   │   ├── editProfile.jsx
+│   │   ├── formatDateRange.js
+│   │   ├── profile.jsx
+│   │   └── profile-edit/
+│   │       ├── Experience.jsx
+│   │       ├── ExperienceForm.jsx
+│   │       ├── PersonalData.jsx
+│   │       ├── PortfolioForm.jsx
+│   │       ├── Portofolio.jsx
+│   │       └── skill.jsx
+│   └── profile-recruit/
+│       ├── editProfileRecruiter.jsx
+│       ├── profileRecruiter.jsx
+│       └── profile-edit/
+│           └── DataDiri.jsx
+├── config/
+│   ├── AuthContext.jsx
+│   ├── auth.js
+│   ├── fetch.js
+│   ├── profileApi.js
+│   ├── storage.js
+│   └── toast.js
+├── public/
+│   ├── assets/
+│   │   ├── auth/
+│   │   ├── nav/
+│   │   ├── footer/
+│   │   ├── home/
+│   │   ├── landing-page/
+│   │   ├── profile/
+│   │   └── profile-recruit/
+│   ├── scrnsht/
+│   ├── styles/
+│   │   └── globals.css
+│   ├── favicon.ico
+├── .env
+├── .eslintrc.json
+├── .gitignore
+├── next.config.js
+├── package.json
+├── package-lock.json
+├── README.md
+└── struktur-proyek.txt

@@ -39,6 +39,12 @@ On this website, job seekers can create a profile, upload their experience and p
 
 One of the outstanding features of Peworld is the ability to identify the skills and interests of job seekers based on their abilities. With this information, recruiters can directly connect through the hire feature.
 
+## Data Rendering Strategy
+
+All application pages use the Next.js App Router. Authentication forms submit from client components. The public directory and profile pages are Server Components and use `fetch` with `cache: "no-store"` so query-dependent results and profile changes are current on each request. Directory pagination, sorting, and search are represented in the URL and retain their query parameters during navigation.
+
+Authenticated edit-profile data remains client-fetched because authentication tokens are stored in browser local storage and are not available to server rendering. Redux has been removed; client-side mutations and authenticated data use the API client directly.
+
 <!-- GETTING STARTED -->
 
 ## Getting Started
@@ -50,7 +56,6 @@ This is an example of how to list things you need to use the software and how to
 - [Node.Js](https://nodejs.org/en/download/)
 - [Bootstrap Css](https://getbootstrap.com/)
 - [NextJS](https://nextjs.org/)
-- [Redux](https://redux.js.org/)
 
 ### Installation
 
