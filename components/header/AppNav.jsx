@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { clearStorage, getUserData } from "../../config/storage";
@@ -9,6 +9,9 @@ import { clearStorage, getUserData } from "../../config/storage";
 export default function AppNav() {
   const router = useRouter();
   const [userData, setUserData] = useState(null);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef(null);
+  const profileButtonRef = useRef(null);
 
   useEffect(() => {
     const updateUserData = () => setUserData(getUserData());
@@ -22,7 +25,32 @@ export default function AppNav() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isProfileMenuOpen) return;
+
+    const handlePointerDown = (event) => {
+      if (!profileMenuRef.current?.contains(event.target)) {
+        setIsProfileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsProfileMenuOpen(false);
+        profileButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isProfileMenuOpen]);
+
   const logout = () => {
+    setIsProfileMenuOpen(false);
     clearStorage();
     setUserData(null);
     router.push("/");
@@ -68,13 +96,15 @@ export default function AppNav() {
             <button className="btn p-0 m-3" type="button" aria-label="Messages">
               <Image src="/assets/nav/mail.png" alt="mail" width={24} height={24} />
             </button>
-            <div className="btn-group">
+            <div className="btn-group" ref={profileMenuRef}>
               <button
+                ref={profileButtonRef}
                 className="btn p-0 m-3"
                 type="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
+                aria-label="Profile menu"
+                aria-controls="profile-menu"
+                aria-expanded={isProfileMenuOpen}
+                onClick={() => setIsProfileMenuOpen((isOpen) => !isOpen)}
               >
                 <Image
                   className="rounded-circle"
@@ -85,22 +115,26 @@ export default function AppNav() {
                 />
               </button>
               <div
-                className="dropdown-menu dropdown-menu-right"
-                aria-labelledby="dropdown"
+                id="profile-menu"
+                className={`dropdown-menu dropdown-menu-right${isProfileMenuOpen ? " show" : ""}`}
               >
                 <button
                   className="dropdown-item btn-light"
-                  onClick={() =>
+                  onClick={() => {
+                    setIsProfileMenuOpen(false);
                     router.push(
                       `/profile/${userData?.user_id || userData?.id}`,
-                    )
-                  }
+                    );
+                  }}
                 >
                   Profile
                 </button>
                 <button
                   className="dropdown-item"
-                  onClick={() => router.push(`/profile/edit/${userData?.id}`)}
+                  onClick={() => {
+                    setIsProfileMenuOpen(false);
+                    router.push(`/profile/edit/${userData?.id}`);
+                  }}
                 >
                   Edit profile
                 </button>
