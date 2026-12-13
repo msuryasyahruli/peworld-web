@@ -50,7 +50,7 @@ Authenticated edit-profile data remains client-fetched because authentication to
 
 ### Prerequisites
 
-- [Node.js and npm](https://nodejs.org/en/download/)
+- [Node.js 20.9 or later and npm](https://nodejs.org/en/download/)
 - The Peworld API (use the deployed API below or run the backend locally)
 
 ### Installation
