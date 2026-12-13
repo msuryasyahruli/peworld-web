@@ -1,32 +1,39 @@
+"use client";
+
 import Image from "next/image";
-import React, { useState } from "react";
-import profile1 from "./imgHome/profile.png";
-import map from "./imgHome/map-pin.png";
-import { useRouter } from "next/router";
+import React, { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Pagination from "../pagination/pagination";
-import { useListWorker } from "../../config/redux/hooks/userHook";
 
-const Home = () => {
+const Home = ({ initialWorkers, initialPagination }) => {
   const router = useRouter();
-  const [refetch, setRefetch] = useState(Date.now());
-  const [sort, setSort] = useState("");
-  const [search, setSearch] = useState("");
+  const searchParams = useSearchParams();
+  const [sort, setSort] = useState(
+    searchParams.get("sortby") || "",
+  );
+  const [search, setSearch] = useState(
+    searchParams.get("search") || "",
+  );
 
-  const params = {
-    page: Number(router.query.page) || 1,
-    limit: 10,
-    // search: router.query.search || search,
-    sortby: router.query.sortby || sort,
-  };
-
-  const {
-    data: worker,
-    isLoading,
-    pagination,
-  } = useListWorker(params, refetch);
+  useEffect(() => {
+    setSort(searchParams.get("sortby") || "");
+    setSearch(searchParams.get("search") || "");
+  }, [searchParams]);
 
   const handleRoute = (id) => {
     router.push(`/profile/${id}`);
+  };
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+    const query = new URLSearchParams();
+    const trimmedSearch = search.trim();
+
+    if (sort) query.set("sortby", sort);
+    if (trimmedSearch) query.set("search", trimmedSearch);
+
+    const queryString = query.toString();
+    router.push(queryString ? `/home?${queryString}` : "/home");
   };
 
   return (
@@ -38,7 +45,10 @@ const Home = () => {
       </div>
 
       <div className="container my-5">
-        <div className="input-group bg-white d-flex align-items-center rounded-lg p-2 shadow">
+        <form
+          className="input-group bg-white d-flex align-items-center rounded-lg p-2 shadow"
+          onSubmit={handleSearch}
+        >
           <input
             type="search"
             className="form-control border-0"
@@ -66,35 +76,35 @@ const Home = () => {
           </div>
           <button
             className="btn text-white"
-            type="button"
+            type="submit"
             style={{
               backgroundColor: "#5e50a1",
             }}
           >
             Search
           </button>
-        </div>
+        </form>
       </div>
 
-      {isLoading && <h5 className="text-center flex-grow-1">Loading...</h5>}
       <div className="container pb-5">
         <div className="row mx-n2">
-          {worker.map((data, i) => (
+          {initialWorkers.map((data, i) => (
             <div key={i} className="col-sm-6 col-md-4 col-lg-3 p-2">
               <div
                 className="bg-white rounded-lg p-3 shadow card btn-card"
                 onClick={() => handleRoute(data?.user_id)}
               >
                 <Image
-                  src={profile1}
+                  src="/assets/home/profile.png"
                   alt="profile"
                   width={100}
+                  height={100}
                   className="rounded mb-3"
                 />
                 <p className="h5 font-weight-bolder">{data?.name}</p>
                 <p className="h6 text-muted">{data?.last_work}</p>
                 <div className="d-flex mb-2">
-                  <Image src={map} alt="pin" width={16} />
+                  <Image src="/assets/home/map-pin.png" alt="location" width={16} height={16} />
                   <p className="h6 text-muted ml-2">{data?.city}</p>
                 </div>
                 <div className="d-flex" style={{ gap: 8 }}>
@@ -123,8 +133,8 @@ const Home = () => {
 
       <div className="p-1">
         <Pagination
-          totalPages={pagination?.totalPage}
-          currentPage={pagination?.currentPage}
+          totalPages={initialPagination?.totalPage}
+          currentPage={initialPagination?.currentPage}
         />
       </div>
     </main>

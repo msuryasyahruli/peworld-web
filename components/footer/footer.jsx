@@ -1,13 +1,12 @@
 import Image from "next/image";
 import React from "react";
-import logo from "./imgFooter//logo.png";
 import Link from "next/link";
 
 const Footer = () => {
   return (
     <footer className="flex-fill" style={{ backgroundColor: "#5e50a1" }}>
       <div className="container">
-        <Image src={logo} className="my-3" alt="logo" />
+        <Image src="/assets/footer/logo.png" width={130} height={40} className="my-3" alt="Peworld" />
         <p className="text-white" style={{ maxWidth: 420 }}>
           Peworld is a platform that connects companies with the best talents in various fields. Find professionals that match your needs now!
         </p>

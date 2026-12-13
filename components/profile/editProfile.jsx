@@ -1,27 +1,66 @@
-import Image from "next/image";
-import { useState } from "react";
-import { useRouter } from "next/router";
-import { useUser } from "../../config/redux/hooks/userHook";
-import Modal from "../alert/modal";
-import PersonalData from "./profileEdit/PersonalData";
-import Skill from "./profileEdit/skill";
-import Experience from "./profileEdit/Experience";
-import Portofolio from "./profileEdit/Portofolio";
-import { getUserId } from "../../config/storage";
+"use client";
 
-import profile from "./imgProfile/profile.png";
-import map from "./imgEditProfile/map-pin.png";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Modal from "../alert/modal";
+import PersonalData from "./profile-edit/PersonalData";
+import Skill from "./profile-edit/skill";
+import Experience from "./profile-edit/Experience";
+import Portofolio from "./profile-edit/Portofolio";
+import { getUserId } from "../../config/storage";
+import { getCurrentUserProfile } from "../../config/profileApi";
+
 
 const EditProfile = () => {
   const router = useRouter();
-  const paramName = router.query.id;
-  const userId = getUserId();
-  const [loading, setLoading] = useState(false);
+  const { id: paramName } = useParams();
+  const [userId, setUserId] = useState(null);
+  const [isAuthReady, setIsAuthReady] = useState(false);
+  const [error, setError] = useState("");
   const [refetch, setRefetch] = useState(0);
-  const { data: userData, isLoading } = useUser(refetch);
+  const [userData, setUserData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
+
+  useEffect(() => {
+    setUserId(getUserId());
+    setIsAuthReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthReady) return;
+    if (!userId || String(paramName) !== String(userId)) {
+      router.replace("/");
+      return;
+    }
+
+    let isCurrent = true;
+    setIsLoading(true);
+    setError("");
+    getCurrentUserProfile()
+      .then((profileData) => {
+        if (isCurrent) setUserData(profileData);
+      })
+      .catch((loadError) => {
+        if (isCurrent) {
+          setError(
+            loadError.response?.data?.message ||
+              loadError.message ||
+              "Unable to load profile",
+          );
+        }
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoading(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [isAuthReady, paramName, refetch, router, userId]);
 
   const handleImageChange = (event) => {
     const file = event.target.files[0];
@@ -35,11 +74,31 @@ const EditProfile = () => {
     }
   };
 
-  return paramName !== userId ? (
-    <div>
-      <h3 className="text-center">Loading...</h3>
-    </div>
-  ) : (
+  if (!isAuthReady || isLoading) {
+    return (
+      <div>
+        <h3 className="text-center">Loading...</h3>
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <main className="container py-5">
+        <p className="text-danger" role="alert">{error}</p>
+        <button
+          className="btn btn-outline-primary"
+          onClick={() => setRefetch((current) => current + 1)}
+        >
+          Retry
+        </button>
+      </main>
+    );
+  }
+  if (!userData) {
+    return null;
+  }
+
+  return (
     <main
       style={{
         background:
@@ -52,7 +111,7 @@ const EditProfile = () => {
             <div className="rounded-lg bg-white p-3 p-md-4 shadow">
               <div className="py-3 d-flex flex-column align-items-center">
                 <Image
-                  src={!userData?.photo ? profile : userData?.photo}
+                  src={!userData?.photo ? "/assets/profile/profile.png" : userData.photo}
                   alt="profile"
                   className="rounded-circle"
                   width={150}
@@ -71,7 +130,11 @@ const EditProfile = () => {
                     <div className="form-group">
                       <div className="mx-auto mb-3 d-flex align-items-center">
                         <Image
-                          src={imagePreview || userData?.user_photo || profile}
+                          src={
+                            imagePreview ||
+                            userData?.user_photo ||
+                            "/assets/profile/profile.png"
+                          }
                           alt="userPicture"
                           className="rounded-circle mr-3"
                           style={{ objectFit: "cover" }}
@@ -113,7 +176,7 @@ const EditProfile = () => {
                 <p className="h4 font-weight-bolder">{userData?.name}</p>
                 <p className="h6">{userData?.last_work}</p>
                 <div className="d-flex">
-                  <Image src={map} alt="pin" width={16} />
+                  <Image src="/assets/profile/map-pin.png" alt="location" width={16} height={16} />
                   <p className="h6 text-muted ml-2">
                     {userData?.city}, {userData?.province}
                   </p>
@@ -133,12 +196,14 @@ const EditProfile = () => {
           <section className="col-lg-8 pt-3 pt-lg-0 px-2 px-sm-3">
             <PersonalData
               onData={userData}
-              onLoading={setLoading}
-              onRefetch={setRefetch}
+              onRefetch={() => setRefetch((current) => current + 1)}
             />
-            <Skill onData={userData} onRefetch={setRefetch} />
-            <Experience />
-            <Portofolio />
+            <Skill
+              onData={userData}
+              onRefetch={() => setRefetch((current) => current + 1)}
+            />
+            <Experience userId={userData.user_id} />
+            <Portofolio userId={userData.user_id} />
           </section>
         </div>
       </div>

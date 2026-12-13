@@ -1,23 +1,30 @@
-import { useRouter } from "next/router";
+import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
 const Pagination = ({ totalPages, currentPage }) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const navigateToPage = (page) => {
+    const query = new URLSearchParams(searchParams.toString());
+    query.set("page", page);
+    router.push(`/home?${query.toString()}`);
+  };
 
   const handlePrev = () => {
     if (currentPage > 1) {
-      router.push(`?page=${currentPage - 1}`, undefined, { shallow: true });
+      navigateToPage(currentPage - 1);
     }
   };
 
   const handleNext = () => {
     if (currentPage < totalPages) {
-      router.push(`?page=${currentPage + 1}`, undefined, { shallow: true });
+      navigateToPage(currentPage + 1);
     }
   };
 
   const handlePage = (value) => {
-    router.push(`?page=${value}`, undefined, { shallow: true });
+    navigateToPage(value);
   };
 
   return (

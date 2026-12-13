@@ -1,6 +1,7 @@
+"use client";
+
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import axios from "axios";
-import { useRouter } from "next/router";
 import {
   clearStorage,
   getRefreshToken,
@@ -12,14 +13,13 @@ import fetch, { BASE_URL } from "./fetch";
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const logout = useCallback(() => {
     clearStorage();
     setIsAuthenticated(false);
-    router.replace("/");
-  }, [router]);
+    window.location.assign("/");
+  }, []);
 
   useEffect(() => {
     const updateAuthState = () => setIsAuthenticated(Boolean(getToken()));

@@ -1,12 +1,10 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { clearStorage, getUserData } from "../../config/storage";
 
-import logo from "../../public/assets/imgNav/logo.png";
-import bell from "../../public/assets/imgNav/bell.png";
-import mail from "../../public/assets/imgNav/mail.png";
-import Profile2 from "../../public/assets/imgNav/profile2.png";
 
 const Nav = () => {
   const router = useRouter();
@@ -31,7 +29,7 @@ const Nav = () => {
         style={{ height: 50 }}
       >
         <section className="flex-1">
-          <Image src={logo} alt="logo" />
+          <Image src="/assets/nav/logo.png" alt="Peworld" width={120} height={40} />
         </section>
         {!userData ? (
           <section>
@@ -52,10 +50,10 @@ const Nav = () => {
         ) : (
           <section className="d-flex row">
             <button className="btn p-0 m-3">
-              <Image src={bell} alt="bell" />
+              <Image src="/assets/nav/bell.png" alt="bell" width={24} height={24} />
             </button>
             <button className="btn p-0 m-3">
-              <Image src={mail} alt="mail" />
+              <Image src="/assets/nav/mail.png" alt="mail" width={24} height={24} />
             </button>
             <div className="btn-group">
               <button
@@ -67,7 +65,7 @@ const Nav = () => {
               >
                 <Image
                   className="rounded-circle"
-                  src={Profile2}
+                  src="/assets/nav/profile2.png"
                   alt="profile"
                   width={28}
                   height={28}
